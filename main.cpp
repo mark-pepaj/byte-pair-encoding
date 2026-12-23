@@ -32,10 +32,10 @@ std::vector<int> toBytes(std::string const& str) {
 using byte_pair = std::pair<int, int>;
 using Unordered_map = std::unordered_map<byte_pair, int, pair_hash>;
 
-std::vector<std::pair<byte_pair, int>> getStats(std::vector<int> bytes) {
+std::vector<std::pair<byte_pair, int>> getStats(const std::vector<int>& bytes) {
     Unordered_map stats;
 
-    for (int i = 0; i < bytes.size() - 1; ++i) {
+    for (int i = 0; i + 1 < bytes.size(); ++i) {
         ++stats[std::make_pair(bytes[i], bytes[i + 1])];
     }
 
@@ -45,34 +45,32 @@ std::vector<std::pair<byte_pair, int>> getStats(std::vector<int> bytes) {
     return sorted_stats;
 }
 
-std::pair<std::vector<int>, std::unordered_map<int, byte_pair>> encode(std::string str, int vocab_size) {
+
+std::pair<std::vector<int>, std::unordered_map<int, byte_pair>> train(std::string const& str, int num_merges) {
     std::vector<int> bytes = toBytes(str);
     std::vector<std::pair<byte_pair, int>> sorted_stats;
     std::unordered_map<int, byte_pair> merges;
     
     int id = 256;
-    for (int j = 0; j < vocab_size; ++j) {
+    for (int j = 0; j < num_merges; ++j) {
         sorted_stats = getStats(bytes);
         
-        for (int i = 0; i < bytes.size() - 1; ++i) {
+        if ((sorted_stats.empty()) || (sorted_stats[0].second < 2)) { break; }
+        
+        for (int i = 0; i + 1 < bytes.size(); ++i) {
             if ((bytes[i] == sorted_stats[0].first.first) && (bytes[i + 1] == sorted_stats[0].first.second)) {
                 bytes[i] = id;
                 bytes.erase(bytes.begin() + i + 1);
             }
         }
-        for (auto byte: bytes) {
-            std::cout << byte << " ";
-        }
-        std::cout << "\n";
+//        for (auto byte: bytes) { std::cout << byte << " "; } std::cout << "\n";
 
         merges[id] = sorted_stats[0].first; 
 
         ++id;
     }
 
-    for (int i = 256; i < id; ++i) {
-        std::cout << "(" << merges[i].first << ", " << merges[i].second << "): " << i << "\n";
-    }
+//    for (int i = 256; i < id; ++i) { std::cout << "(" << merges[i].first << ", " << merges[i].second << "): " << i << "\n"; }
     
     return std::make_pair(bytes, merges);
 }
@@ -80,8 +78,8 @@ std::pair<std::vector<int>, std::unordered_map<int, byte_pair>> encode(std::stri
 
 int main() {
 
-    std::string str = "HELLO HELLO";
-//    std::string str = "aaabdaaabac";
+//    std::string str = "HELLO HELLO";
+    std::string str = "aaabdaaabacaaabdaaabacaaabdaaabac";
 
 
     // get the string's bytes
@@ -90,12 +88,9 @@ int main() {
     // print the bytes
     //for (auto byte: bytes) { std::cout << byte << " "; } std::cout << "\n";
 
-    int vocab_size = 6;
-    std::pair<std::vector<int>, std::unordered_map<int, byte_pair>> encoded_bytes = encode(str, vocab_size);
+    int num_merges = 10;
+    auto [tokens, merges] = train(str, num_merges);
     
-
-
-
 
     return 0;
 }
