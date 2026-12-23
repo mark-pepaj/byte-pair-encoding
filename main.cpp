@@ -45,28 +45,13 @@ std::vector<std::pair<byte_pair, int>> getStats(std::vector<int> bytes) {
     return sorted_stats;
 }
 
-
-
-
-int main() {
-
-    std::string str = "HELLO HELLO";
-//    std::string str = "aaabdaaabac";
-
-
-    // get the string's bytes
+std::pair<std::vector<int>, std::unordered_map<int, byte_pair>> encode(std::string str, int vocab_size) {
     std::vector<int> bytes = toBytes(str);
-    
-    // print the bytes
-    for (auto byte: bytes) {
-        std::cout << byte << " ";
-    }
-    std::cout << "\n";
-
-    int id = 256;
     std::vector<std::pair<byte_pair, int>> sorted_stats;
-
-    for (int j = 0; j < 6; ++j) {
+    std::unordered_map<int, byte_pair> merges;
+    
+    int id = 256;
+    for (int j = 0; j < vocab_size; ++j) {
         sorted_stats = getStats(bytes);
         
         for (int i = 0; i < bytes.size() - 1; ++i) {
@@ -80,19 +65,37 @@ int main() {
         }
         std::cout << "\n";
 
+        merges[id] = sorted_stats[0].first; 
+
         ++id;
     }
 
-    return 0;
+    for (int i = 256; i < id; ++i) {
+        std::cout << "(" << merges[i].first << ", " << merges[i].second << "): " << i << "\n";
+    }
+    
+    return std::make_pair(bytes, merges);
 }
 
 
-//    for (const auto& [byte, freq]: stats) {
-//        std::cout << byte.first << ", " << byte.second << ": " << freq << "\n";
-//    }
-//    std::cout << "\n";
+int main() {
 
-//    for (int i = 0; i < sorted_stats.size(); i++) {
-//        std::cout << sorted_stats[i].first.first << ", " << sorted_stats[i].first.second << ": " << sorted_stats[i].second << "\n";
-//    }
+    std::string str = "HELLO HELLO";
+//    std::string str = "aaabdaaabac";
 
+
+    // get the string's bytes
+    //std::vector<int> bytes = toBytes(str);
+    
+    // print the bytes
+    //for (auto byte: bytes) { std::cout << byte << " "; } std::cout << "\n";
+
+    int vocab_size = 6;
+    std::pair<std::vector<int>, std::unordered_map<int, byte_pair>> encoded_bytes = encode(str, vocab_size);
+    
+
+
+
+
+    return 0;
+}
