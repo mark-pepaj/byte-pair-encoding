@@ -46,7 +46,8 @@ std::vector<std::pair<byte_pair, int>> getStats(const std::vector<int>& bytes) {
 }
 
 
-std::pair<std::vector<int>, std::unordered_map<int, byte_pair>> train(std::string const& str, int num_merges) {
+//std::pair<std::vector<int>, std::unordered_map<int, byte_pair>> train(std::string const& str, int num_merges) {
+std::unordered_map<int, byte_pair> train(std::string const& str, int num_merges) {
     std::vector<int> bytes = toBytes(str);
     std::vector<std::pair<byte_pair, int>> sorted_stats;
     std::unordered_map<int, byte_pair> merges;
@@ -72,15 +73,15 @@ std::pair<std::vector<int>, std::unordered_map<int, byte_pair>> train(std::strin
 
 //    for (int i = 256; i < id; ++i) { std::cout << "(" << merges[i].first << ", " << merges[i].second << "): " << i << "\n"; }
     
-    return std::make_pair(bytes, merges);
+    //return std::make_pair(bytes, merges);
+    return merges;
 }
 
 
 int main() {
 
-//    std::string str = "HELLO HELLO";
-    std::string str = "aaabdaaabacaaabdaaabacaaabdaaabac";
-
+    std::string str = "HELLO HELLO";
+//    std::string str = "aaabdaaabacaaabdaaabacaaabdaaabac";
 
     // get the string's bytes
     //std::vector<int> bytes = toBytes(str);
@@ -89,7 +90,23 @@ int main() {
     //for (auto byte: bytes) { std::cout << byte << " "; } std::cout << "\n";
 
     int num_merges = 10;
-    auto [tokens, merges] = train(str, num_merges);
+    auto merges = train(str, num_merges);
+
+    std::vector<int> tokens = toBytes(str);
+    for (int id = 256; id < 256 + merges.size(); ++id) {
+        const auto& [first, second] = merges.at(id);
+        for (int i = 0; i + 1 < tokens.size(); ++i) {
+            if (tokens[i] == first && tokens[i + 1] == second) {
+                tokens[i] = id;
+                tokens.erase(tokens.begin() + i + 1);
+            }
+        }
+    }
+    
+    for (int i = 0; i < tokens.size(); ++i) {
+        std::cout << tokens[i] << " ";
+    }
+    std::cout << "\n";
     
 
     return 0;
