@@ -37,3 +37,11 @@ Now the pair "ab" occurs most commonly. Replace it with 'Y'
 In this way, the algorithm achieves lossless compression since we can go back to the original data by using the vocabulary we built `(i.e. Z=aa, Y=ab, X=ZY)`:
 
   `XdXac --> ZYdZYac --> ZabdZabac --> aaabaaabac`
+
+
+## Training the Encoder
+Coming Soon
+## Encoding
+Coming Soon
+## Decoding
+Coming Soon
