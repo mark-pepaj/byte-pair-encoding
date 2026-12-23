@@ -13,7 +13,7 @@ This example (taken from Wikipedia [Byte-pair encoding](https://en.wikipedia.org
 
 Given the string below, we count the frequency of each pair:
 
-  ``aaabdaaabac``
+  `aaabdaaabac`
     
 - "aa": 4
 - "ab": 2
@@ -24,16 +24,16 @@ Given the string below, we count the frequency of each pair:
 
 The pair "aa" occurs four times. We replace it with some symbol 'Z'
 
-  ``ZabdZabac,  where Z=aa``
+  `ZabdZabac,  where Z=aa`
 
 Now the pair "ab" occurs most commonly. Replace it with 'Y'
 
-  ``ZYdZYac,  where Z=aa, Y=ab``
+  `ZYdZYac,  where Z=aa, Y=ab`
 
 "ZY" can be replaced with 'X'
 
-  ``XdXac,  where Z=aa, Y=ab, X=ZY``
+  `XdXac,  where Z=aa, Y=ab, X=ZY`
 
 In this way, the algorithm achieves lossless compression since we can go back to the original data by using the vocabulary we built `(i.e. Z=aa, Y=ab, X=ZY)`:
 
-  ``XdXac --> ZYdZYac --> ZabdZabac --> aaabaaabac``
+  `XdXac --> ZYdZYac --> ZabdZabac --> aaabaaabac`
