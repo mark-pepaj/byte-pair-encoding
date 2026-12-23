@@ -50,23 +50,43 @@ std::vector<std::pair<byte_pair, int>> getStats(std::vector<int> bytes) {
 
 int main() {
 
-//    std::string str = "HELLO HELLO";
-    std::string str = "aaabdaaabac   aaabdaaabac  aaabdaaabac";
+    std::string str = "HELLO HELLO";
+//    std::string str = "aaabdaaabac";
 
 
     // get the string's bytes
     std::vector<int> bytes = toBytes(str);
     
     // print the bytes
-//    for (auto byte: bytes) {
-//        std::cout << byte << " ";
-//    }
-//    std::cout << "\n";
-
+    for (auto byte: bytes) {
+        std::cout << byte << " ";
+    }
+    std::cout << "\n";
 
     int id = 256;
-    std::vector<std::pair<byte_pair, int>> sorted_stats = getStats(bytes);
-    
+    std::vector<std::pair<byte_pair, int>> sorted_stats;
+
+    for (int j = 0; j < 6; ++j) {
+        sorted_stats = getStats(bytes);
+        
+        for (int i = 0; i < bytes.size() - 1; ++i) {
+            if ((bytes[i] == sorted_stats[0].first.first) && (bytes[i + 1] == sorted_stats[0].first.second)) {
+                bytes[i] = id;
+                bytes.erase(bytes.begin() + i + 1);
+            }
+        }
+        for (auto byte: bytes) {
+            std::cout << byte << " ";
+        }
+        std::cout << "\n";
+
+        ++id;
+    }
+
+    return 0;
+}
+
+
 //    for (const auto& [byte, freq]: stats) {
 //        std::cout << byte.first << ", " << byte.second << ": " << freq << "\n";
 //    }
@@ -75,16 +95,4 @@ int main() {
 //    for (int i = 0; i < sorted_stats.size(); i++) {
 //        std::cout << sorted_stats[i].first.first << ", " << sorted_stats[i].first.second << ": " << sorted_stats[i].second << "\n";
 //    }
-    
-    for (int i = 0; i < bytes.size() - 1; ++i) {
-        
-         
 
-    }
-
-
-
-
-
-    return 0;
-}
