@@ -1,12 +1,16 @@
-### Byte-Pair Encoding
+# Byte-Pair Encoding
 
 ## Overview
-Byte-Pair Encoding is an algorithm commonly used for text compression and for tokenizing text used for training/inference on large language models (LLMS).
+Byte-Pair Encoding is an algorithm commonly used for text compression and for tokenizing text used for training/inference on large language models (LLMs).
 
-The way it works is pretty simple.
-It looks at a string of text and finds commonly occuring pairs. The pair which occurs most commonly is substituted for a new symbol. Then it repeats this process for a designated number of times.
+It works by finding pairs of bytes which occur frequently and substitutes the pair that appears the most with a new id.
+This process is then repeated a number of times, resulting in a lossless compression of the bytes.
+It's lossless because we keep track of the mapping from a particular pair to a particular id.
 
-#### Example from Wikipedia (https://en.wikipedia.org/wiki/Byte-pair_encoding)
+### Example:
+Taken from Wikipedia: [Byte Pair Encoding](https://en.wikipedia.org/wiki/Byte-pair_encoding)
+
+This example uses a string of characters to showcase how the algorithm works:
 
 Given some data:
   
