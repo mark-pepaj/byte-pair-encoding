@@ -43,14 +43,35 @@ In this way, the algorithm achieves lossless compression since we can go back to
 
 
 ## Training the Encoder
-In this case, training refers to building a mapping of pairs to ids.
-This can be done by looping over some text, finding the most frequently occuring pairs and replacing them with an id.
-If we keep track of which pairs were replaced with ids, then we have a mapping from pairs to ids.
+In this case, training refers to building a mapping table of pairs to ids.
+This can be done by looping over bytes, finding the most frequently occuring pairs and replacing them with an id.
+If every time we replace a pair with an id we keep track of it in a table, then we have a lookup table that maps pairs to ids.
 
-Then whenever we want to encode some new text, we convert it to bytes and loop over the pairs of bytes looking for pairs that map to ids based on our learned mapping.
+## Encoding and Decoding
+Since we have a table that maps pairs to ids we can easily encode bytes or decode tokens.
+For example, text can be encoded by following these steps:
+1. convert text to bytes
+2. iterate over pairs of bytes
+3. if a pair has a mapping in the table replace it with the id
 
-## Encoding
-Coming Soon
+This process results in tokenization of the text.
 
-## Decoding
-Coming Soon
+To decode the tokens, we can follow a similar process:
+1. iterate over tokens 
+2. if a token has a mapping in the replace it with the pair
+
+From decoding, we achieve the original text. 
+Therefore, byte-pair encoding is a lossless compression/tokenization algorithm.
+
+## On LLMs
+Large language models are trained on text from books, articles, forums, etc.
+However, they aren't trained on raw text since this would be an enourmous amount of data which would require more compute, more time, and more energy.
+Instead, LLMs are trained on tokens most commonly obtained from encoding text using byte-pair encoding.
+Then upon inference the tokens that the LLM generates are decoded into human readable text.
+
+## Conclusion
+Byte-pair encoding is a relatively simple algorithm that has various implications in the real world.
+One of the reasons I find it so captivating is because of it's ability to mold to different use cases while still retaining its simplicity. 
+
+
+
