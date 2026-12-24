@@ -60,7 +60,7 @@ std::unordered_map<int, byte_pair> train(std::string const& str, int num_merges)
                     if (a.second != b.second) { return a.second < b.second; }
                     return a.first > b.first;
                 }); 
-        if (count < 2) { break; }
+        if (count <= 2) { break; }
 
         for (int i = 0; i + 1 < bytes.size(); ++i) {
             if ((bytes[i] == top_pair.first) && (bytes[i + 1] == top_pair.second)) {
@@ -107,16 +107,18 @@ std::vector<int> decode(const std::vector<int>& tokens, const std::unordered_map
 
 
 int main() {
-    std::string str = "HELLO HELLO";
+    std::string str = "So she was considering in her own mind (as well as she could, for the hot day made her feel very sleepy and stupid), whether the pleasure of making a daisy-chain would be worth the trouble of getting up and picking the daisies, when suddenly a White Rabbit with pink eyes ran close by her. There was nothing so _very_ remarkable in that; nor did Alice think it so _very_ much out of the way to hear the Rabbit say to itself, “Oh dear! Oh dear! I shall be late!” (when she thought it over afterwards, it occurred to her that she ought to have wondered at this, but at the time it all seemed quite natural); but when the Rabbit actually _took a watch out of its waistcoat-pocket_, and looked at it, and then hurried on, Alice started to her feet, for it flashed across her mind that she had never before seen a rabbit with either a waistcoat-pocket, or a watch to take out of it, and burning with curiosity, she ran across the field after it, and fortunately was just in time to see it pop down a large rabbit-hole under the hedge.";
 
-    int num_merges = 10;
+    int num_merges = 500;
     auto merges = train(str, num_merges);
 
     std::vector<int> tokens = encode(str, merges);
     std::vector<int> bytes  = decode(tokens, merges);
+    
+    std::cout << tokens.size() << " tokens.\n";
 
     std::string(out) = bytesToString(bytes);
-    std::cout << out << "\n";
+    std::cout << (out == str) << "\n";
 
     return 0;
 }
