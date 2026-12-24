@@ -71,7 +71,6 @@ Then upon inference the tokens that the LLM generates are decoded into human rea
 
 ## Conclusion
 Byte-pair encoding is a relatively simple algorithm that has various implications in the real world.
-One of the reasons I find it so captivating is because of it's ability to mold to different use cases while still retaining its simplicity. 
+One of the reasons I find it so captivating is because of it's ability to mold to different use cases while maintaining this simplicity. 
 
-
-
+For future work, I'd like to expand on this algorithm and record it's efficiency for text file compression. 
