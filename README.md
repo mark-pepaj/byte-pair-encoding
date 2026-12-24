@@ -5,7 +5,10 @@ Byte-pair encoding is an algorithm commonly used for text compression and for to
 
 It works by finding pairs of bytes which occur frequently and substitutes the pair that appears the most with a new id.
 This process is then repeated a number of times, resulting in a lossless compression of the bytes.
-It's lossless because we keep track of the mapping from a particular pair to a particular id.
+
+First a mapping from pairs of bytes to ids is learned by training the encoder on some text.
+Then that mapping can be used to encode any bytes into tokens and decode tokens that were encoded using that same mapping.
+
 
 ### Example:
 
@@ -40,8 +43,14 @@ In this way, the algorithm achieves lossless compression since we can go back to
 
 
 ## Training the Encoder
-Coming Soon
+In this case, training refers to building a mapping of pairs to ids.
+This can be done by looping over some text, finding the most frequently occuring pairs and replacing them with an id.
+If we keep track of which pairs were replaced with ids, then we have a mapping from pairs to ids.
+
+Then whenever we want to encode some new text, we convert it to bytes and loop over the pairs of bytes looking for pairs that map to ids based on our learned mapping.
+
 ## Encoding
 Coming Soon
+
 ## Decoding
 Coming Soon
